@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141626">
+<title>COB LIVE — Practice Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#10121f;--surface:#191c2e;--raised:#22263c;--outline:#32364e;--muted:#9ea6c4;--ink:#f2f4ff;--accent:#a99bff;--green:#73e4aa;--warm:#ff859f;--cyan:#80ddeb}
+*{box-sizing:border-box}body{background:var(--bg);margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);min-height:100dvh}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--outline);border-radius:12px;padding:11px 14px;background:var(--raised);font-weight:650;touch-action:manipulation}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}button[disabled]{opacity:.45;cursor:not-allowed}.primary{background:#a99bff;color:#17132c;border-color:transparent}.on{border-color:#73e4aa;color:#a0f3c8;background:#173b35}.danger{background:#48283b;border-color:#874661;color:#ffbed0}.layout{max-width:1360px;margin:auto;padding:18px 20px 28px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.04em;font-size:23px}.logo{width:36px;height:36px;display:grid;place-items:center;background:var(--accent);color:#19172c;border-radius:12px;font-size:23px}.studio{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0}.sim-label{border:1px solid var(--outline);background:#1a1d2e;color:#b9c0db;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700;white-space:nowrap}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,390px);gap:16px;align-items:start}.card{border:1px solid var(--outline);background:var(--surface);border-radius:20px;overflow:hidden}.preview{position:relative;aspect-ratio:16/10;min-height:240px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#343354 0,#1c2037 50%,#111322 100%)}.preview video{position:absolute;width:100%;height:100%;object-fit:contain;background:#0b0d16;transform:scaleX(-1);display:none}.preview.has-video video{display:block}.preview.has-video .offscreen{display:none}.offscreen{text-align:center;color:var(--muted);padding:24px}.cam-icon{width:76px;height:76px;display:grid;place-items:center;margin:auto auto 14px;border-radius:28px;background:#373a57;border:1px solid #515575;font-size:32px}.offscreen h2{font-size:21px;color:#f4f4ff;margin:0 0 5px}.offscreen p{font-size:13px;margin:0}.overlay{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:7px;align-items:center;pointer-events:none}.pill{border-radius:999px;padding:7px 10px;font-size:12px;font-weight:800;background:rgba(16,18,31,.9);font-variant-numeric:tabular-nums}.live{color:var(--warm)}.live.active{background:#f16c91;color:#220e22}.dot{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:currentColor}.active .dot{animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.4}}.viewer{color:#fff}.clock{margin-left:auto;color:#ddd}.foot{padding:15px 17px}.titleline{display:flex;align-items:center;justify-content:space-between;gap:10px}.titleline h1{margin:0;font-size:21px;letter-spacing:-.03em}.subtitle{font-size:12px;color:var(--muted);margin:4px 0 14px}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls button{flex:1;min-width:110px}.status{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--muted);min-height:18px}.host-panel{margin-top:14px;padding:15px 17px}.host-panel h2,.collection h2{font-size:15px;margin:0 0 10px}.prompt-row{display:flex;gap:8px}.prompt-row input{min-width:0;flex:1;border:1px solid var(--outline);border-radius:12px;padding:12px;background:#111424;color:var(--ink)}.prompt-row input::placeholder{color:#858ca8}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:13px}.transcript{font-size:12px;color:#bfc8e5;margin:10px 0 0;min-height:18px;overflow-wrap:anywhere}.chat{display:flex;flex-direction:column;height:690px}.chathead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:17px;border-bottom:1px solid var(--outline)}.chathead h2{font-size:17px;margin:0}.chathead span{font-size:12px;color:var(--green)}.feed{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth;overscroll-behavior:contain}.msg{display:flex;align-items:flex-start;gap:9px;animation:appear .22s ease-out;line-height:1.35}.avatar{width:30px;height:30px;flex:0 0 30px;border-radius:11px;background:var(--avatar);color:#141424;font-size:12px;font-weight:850;display:grid;place-items:center}.body{flex:1;min-width:0}.who{font-size:12px;font-weight:750;color:var(--avatar);margin-right:6px}.content{font-size:14px;color:#e2e5f6;overflow-wrap:anywhere}.suggestion{background:#2c2948;border:1px solid #47416a;border-radius:13px;padding:9px;margin-left:-3px}.suggestion .content{display:block;margin:5px 0;color:#fff}.name-btn{background:#a99bff;color:#1a1531;border:0;border-radius:8px;padding:5px 9px;font-size:12px;margin-left:3px;text-align:left}.time{font-size:10px;color:#848da8;font-variant-numeric:tabular-nums}.chatfoot{padding:13px;border-top:1px solid var(--outline);font-size:12px;line-height:1.4;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:7px}.chatfoot button{padding:7px 10px;font-size:12px}.collection{margin-top:14px;padding:15px 17px}.collection-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.collection-top h2{margin:0}.collection-top button{padding:7px 10px;font-size:12px}.names{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;max-height:170px;overflow:auto}.chip{font-weight:700;font-size:13px;padding:8px 11px;border-radius:11px;background:#282c46;border:1px solid #3d466b;color:#dcdffe}.empty{font-size:13px;color:var(--muted);margin:0}.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#e5e2ff;color:#201a3a;border-radius:14px;padding:11px 18px;font-weight:750;font-size:14px;box-shadow:0 8px 32px #0007;z-index:20;display:none;white-space:normal;text-align:center;max-width:90vw}.toast.show{display:block}@keyframes appear{from{opacity:0;transform:translateY(5px)}}
+@media(max-width:820px){.layout{padding:12px 12px 26px}.top{margin-bottom:12px}.grid{grid-template-columns:1fr;gap:12px}.chat{height:330px;order:1}.grid>section{display:contents}.grid>section>.card:first-child{order:0}.host-panel{order:2}.collection{order:3}.preview{aspect-ratio:16/10;min-height:180px}.brand{font-size:21px}.foot,.host-panel,.collection{padding:12px}.collection{margin-top:12px}.host-panel{margin-top:12px}.titleline h1{font-size:19px}.card{border-radius:16px}.controls button{padding:11px 8px}.grid>aside{display:contents}.chat{grid-row:auto}.sim-label{font-size:10px;padding:7px 9px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+.result-panel{margin-top:14px;padding:14px 17px}.result-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.result-top h2{font-size:15px;margin:0}.bridge-status{font-size:11px;font-weight:700;color:var(--muted)}.bridge-status.connected{color:var(--green)}.result-box{display:flex;align-items:center;gap:12px;margin-top:12px;background:#141626;border:1px solid var(--outline);border-radius:13px;padding:12px}.swatch{height:42px;width:42px;flex:0 0 42px;border-radius:12px;border:1px solid #ffffff38;display:grid;place-items:center;background:#343951}.result-details{flex:1;min-width:0}.result-details strong{font-size:17px;overflow-wrap:anywhere}.result-detail{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:4px}.result-tier{font-size:12px;font-weight:800;text-align:right;flex-shrink:0}.result-hype{animation:hype .65s ease-out}@keyframes hype{0%{box-shadow:inset 0 0 0 2px var(--result-color)}100%{box-shadow:none}}.result-note{font-size:12px;color:var(--muted);margin:9px 0 0;line-height:1.45}.keyboard-panel{margin-top:14px;padding:14px 17px}.keyboard-panel h2{font-size:15px;margin:0 0 10px}.keyboard-panel a{color:var(--accent);font-weight:650;font-size:13px;padding:10px;display:inline-block}.mini-chat{background:#131625;border:1px solid var(--outline);border-radius:12px;margin-top:10px;padding:9px 11px;font-size:12px;color:#d6dbf2;display:none}.mini-chat.visible{display:block}.mini-chat p{margin:4px 0;line-height:1.35;overflow-wrap:anywhere}.mini-chat strong{color:var(--accent)}.keyboard-frame{width:100%;height:680px;margin-top:12px;border:1px solid var(--outline);border-radius:12px;background:#10121f}.mod{font-size:10px;background:#174435;color:#9effc4;border-radius:4px;padding:2px 4px;margin-right:4px;font-weight:800}.feed .result-event{border-left:3px solid var(--result-color);background:#24263d;padding:9px 8px;border-radius:8px}.chathead{flex-wrap:wrap}.chathead .chat-speed{font-size:11px;color:var(--muted)}.viewer-icon{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--green);margin-right:4px}.hot{color:#ffca8e!important}
+@media(min-width:821px){.grid>aside{position:sticky;top:12px}}
+@media(max-width:820px){.result-panel{order:1;margin-top:0;padding:12px}.chat{order:2;height:340px}.host-panel{order:3;margin-top:0}.collection{order:4;margin-top:0}.keyboard-panel{order:5;margin-top:0;padding:12px}.keyboard-frame{height:620px}.result-box{padding:9px}.result-top h2{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="layout">
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">◈</div><div>COB LIVE <div class="studio">Creator practice studio</div></div></div><span class="sim-label">SIMULATION · NOT PUBLIC</span></header>
+<div class="grid">
+<section>
+<div class="card">
+<div class="preview" id="preview">
+<video id="camera" autoplay muted playsinline></video>
+<div class="offscreen"><div class="cam-icon">▣</div><h2>Camera is off</h2><p>Turn it on to see yourself in the studio.</p></div>
+<div class="overlay"><span class="pill live" id="liveBadge"><i class="dot"></i><span id="liveText">STANDBY</span></span><span class="pill viewer">♟ <span id="viewers">300</span> simulated viewers</span><span class="pill clock" id="clock">00:00</span></div>
+</div>
+<div class="foot"><div class="titleline"><h1>COB-KEYS Name Challenge</h1><button class="primary" id="liveBtn">Go live</button></div><p class="subtitle">Practice your stream with a responsive fictional audience.</p>
+<div class="controls"><button id="camBtn">◉ Camera on</button><button id="micBtn">🎙 Voice off</button></div>
+<p class="status" id="deviceStatus" role="status">Camera and microphone are off. No real livestream is created.</p>
+</div></div>
+<section class="card result-panel"><div class="result-top"><h2>COB-KEYS result</h2><span id="bridgeStatus" class="bridge-status">Waiting for a result</span></div><div class="result-box" id="resultBox"><div id="resultSwatch" class="swatch">✦</div><div class="result-details"><strong id="resultName">No names added yet</strong><div id="resultDetail" class="result-detail">Enter a name in COB-KEYS.</div></div><span class="result-tier" id="resultTier">—</span></div><p class="result-note">Chat reacts automatically when you press Enter or Add name in the updated keyboard app. Both files must be on the same website.</p></section>
+<div class="card host-panel"><h2>Talk to your chat</h2><form class="prompt-row" id="askForm"><input id="askInput" type="text" maxlength="250" autocomplete="off" placeholder="Ask chat anything…" aria-label="Ask simulated chat"><button class="primary" type="submit">Send</button></form><div class="actions"><button id="nameWave">✦ Ask for names</button><button id="randomName">🎲 One random name</button></div><p class="transcript" id="transcript">Try saying: “What name should we put in next?” or “I got a legendary!”</p></div>
+<div class="card collection"><div class="collection-top"><h2>Names for COB-KEYS <span id="count" style="color:var(--muted);font-size:12px">(0)</span></h2><button id="copyAll" disabled>Copy all</button></div><div class="names" id="names"><p class="empty">Suggestions will appear here. Tap a name to copy it into your keyboard app.</p></div></div>
+<section class="card keyboard-panel"><h2>Keyboard app</h2><div class="actions"><button class="primary" id="openKeyboard">Open COB-KEYS here</button><a href="./COB-KEYS.html" target="_blank" rel="noopener">Open in another tab ↗</a></div><div class="mini-chat" id="miniChat" role="log" aria-label="Recent simulated chat beside the keyboard"></div><div id="keyboardMount"></div><p class="result-note">Keep the studio open while you play. On mobile, using the embedded keyboard helps keep the camera and voice session active.</p></section>
+</section>
+<aside><section class="card chat"><div class="chathead"><h2>Live chat</h2><span><i class="viewer-icon"></i>300 virtual fans</span><span class="chat-speed" id="chatSpeed">Chat active</span></div><div class="feed" id="feed" role="log" aria-label="Simulated audience chat" aria-live="polite"></div><div class="chatfoot"><span>Fictional chat · tap a suggested name to copy</span><button id="pauseBtn">Pause chat</button></div></section></aside>
+</div>
+</main><div id="toast" class="toast" role="status"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const people=["LunarKeys","NeonCobra","PixelPilot","COBfan27","TurboTaps","SkySpark","NovaNova","CloudyKeys","MysticMilo","CosmicJJ","VibeByte","KeyboardKing","GlitchyFox","JellyBean","AstroAce","RubyRush","DragonTap","PandaPlays","OceanGlow","SunnySide","BlueComet","StarryNight","ZippyZone","CherryPop","ElectricEcho","MapleLeaf","QuestKid","OrbitLoop","KikiKeys","MoonBeam","MintyMango","FrostyFox","TinyRocket","KeyStorm","DizzyDino","SodaPop","PlutoPlays","MegaMochi","LavenderSky","BananaByte"];
+for(let i=people.length;i<300;i++){const base=people[i%40];people.push(base+"_"+(100+i))}
+const namesPool=["Luna","Coby","JJ","Sofia","Nova","Aurora","Kai","Jasper","Pixel","Echo","Cosmo","Zane","Nico","Aria","Leo","Milo","Zuri","Violet","Ruby","Lily","Axel","Ivy","Ace","Blaze","Onyx","Clover","Phoenix","Orion","Skye","River","Sage","Indigo","Atlas","Lyra","Jett","Hazel","Felix","Remy","Elio","Maya","Zoe","Dylan","Riley","Jordan","Ember","Storm","Iris","Sienna","Koda","Raven","Finley","Casper","Mochi","Mango","Sunny","Lucky","Lady","Juno","Toby","Wren","Piper","Freya","Nola","Avery","Ocean","Aster","Zephyr","Basil","Opal","Gemini","Kairo","Ari","EchoNova","Lunaris","Vesper","Sparky","Juniper","Lio","Mira","Sol","Stella","Theo","Quinn","Charlie","Ziggy","Fable","Koa","Navi","Amara","Zella","Axia","Max","Nyla","Boba","Flare","Maven","Cleo","Rocco","Misty","Cora","Noah","Ayla","Cali","Eden","Frost","Suki","Lottie","Zuko","Nexus","Azura","Kian","Astrid","Nori","Rex","Trixie","Jade","Pearl","Willow","Lemon","Lux","Mars","Saturn","Pluto","Kiwi","Coco","Biscuit","Ollie","Zeus","Chief","Lumi","Poppy","Nala","Kiki","Moxie","Tyler","Layla","Skater","Crystal","Horizon","Spark","Kairos","Novalie","Orbit","Arlo","Nox","Stardust","Kairox","Arielle","Xeno","Vega","Pheonix","NylaRose","Reef","Aqua","Breeze","Dune","Zora","Elara","Kyn","Axelix","Volt","Cipher","Yuki","Mika","Tala","Wisp"];
+const palette=["#a99bff","#85e0db","#f4c776","#f5a2c2","#92baf6","#a4e79c","#efad8d"];
+const ambient=["Yooo!!","This keyboard is so satisfying","W stream!","That color looks awesome","I love the typing sounds","Let's gooo 🔥","What rarity will we get?","The RGB is so cool","COB-KEYS is actually awesome","I hope we get a legendary one","That was clean!","Chat is cooking","Imagine getting the rarest name 👀","Please do another one","This is so fun","I just joined!","Team purple 💜","That sounds nice","Try the next one!","I want to see the next result"];
+const reactions=["Let's go!","Absolutely 🔥","Yeah!!","That would be cool","We got you!","I agree","W idea","Do it!","Sounds fun","Tell us what happens!"];
+let live=false,started=0,paused=false,videoStream=null,voiceWanted=false,recognition=null,voiceTimer=null,toastTimer=null,waveId=0,burstTimers=[],collected=[],usedNames=new Set(),lastVoice="",lastVoiceTime=0,cameraPending=false,cameraTicket=0;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function clockLabel(){let n=live?Math.floor((Date.now()-started)/1000):0;let h=Math.floor(n/3600),m=Math.floor(n/60)%60,s=n%60;return (h?String(h).padStart(2,"0")+":":"")+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function message(user,content,name=null,host=false,eventColor=null){
+ const row=document.createElement("div");row.className="msg"+(name?" suggestion":"")+(eventColor?" result-event":"");if(eventColor)row.style.setProperty("--result-color",eventColor);
+ const col=host?"#ffffff":palette[Math.abs([...user].reduce((a,c)=>((a*31)+c.charCodeAt(0))|0,0))%palette.length];
+ row.style.setProperty("--avatar",col);
+ const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=host?"★":user.slice(0,2).toUpperCase();
+ const body=document.createElement("div");body.className="body";const who=document.createElement("span");who.className="who";who.textContent=user;
+ const time=document.createElement("span");time.className="time";time.textContent=clockLabel();
+ const contentEl=document.createElement("span");contentEl.className="content";contentEl.textContent=" "+content;
+ if(user==="LunarKeys"||user==="KeyStorm"){const badge=document.createElement("span");badge.className="mod";badge.textContent="MOD";body.append(badge)}
+ body.append(who,time,contentEl);
+ if(name){const b=document.createElement("button");b.className="name-btn";b.textContent="Copy "+name;b.addEventListener("click",()=>copyName(name));body.append(b)}
+ row.append(avatar,body);$("feed").append(row);
+ while($("feed").children.length>100)$("feed").firstChild.remove();
+ $("feed").scrollTop=$("feed").scrollHeight;
+ const mini=$("miniChat");if(mini){const p=document.createElement("p");const label=document.createElement("strong");label.textContent=user+": ";p.append(label,document.createTextNode(content));mini.append(p);while(mini.children.length>3)mini.firstChild.remove()}
+}
+function announce(content){message("COB · Host",content,null,true)}
+function addName(name){if(!collected.includes(name)){collected.push(name);if(collected.length>100)collected.shift()}renderNames()}
+function renderNames(){const list=$("names");list.replaceChildren();$("count").textContent="("+collected.length+")";$("copyAll").disabled=!collected.length;
+ if(!collected.length){const p=document.createElement("p");p.className="empty";p.textContent="Suggestions will appear here. Tap a name to copy it into your keyboard app.";list.append(p);return}
+ for(const name of [...collected].reverse()){const b=document.createElement("button");b.className="chip";b.textContent=name+" ↗";b.title="Copy "+name;b.onclick=()=>copyName(name);list.append(b)}
+}
+function freshName(){if(usedNames.size>=namesPool.length)usedNames.clear();let name=pick(namesPool.filter(n=>!usedNames.has(n)));usedNames.add(name);return name}
+function fan(){return Math.random()<.58?pick(people.slice(0,40)):pick(people)}
+function suggestion(){const n=freshName();addName(n);message(fan(),pick(["Try "+n+"!!",n+" please!",n+" 💜","Do "+n+" next!",n+" might be rare 👀","Put "+n+" in!","What about "+n+"?","wait do "+n,n.toLowerCase()+" next 🙏",n+"??","chat vote "+n,"can u try "+n,"I've got one: "+n,"try "+n+" then tell us the rarity"]),n)}
+function showToast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2800)}
+async function copyText(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(_){}try{const el=document.createElement("textarea");el.value=t;el.setAttribute("readonly","");el.style.cssText="position:fixed;left:-9999px;top:0";document.body.append(el);el.select();let ok=document.execCommand("copy");el.remove();return ok}catch(_){return false}}
+async function copyName(n){if(await copyText(n))showToast("Copied "+n+" — paste into COB-KEYS!");else window.prompt("Copy this name into COB-KEYS:",n)}
+$("copyAll").onclick=async()=>{let t=collected.join("\n");if(await copyText(t))showToast("Copied "+collected.length+" names!");else window.prompt("Copy these names:",t)};
+function schedule(fn,ms){const t=setTimeout(()=>{burstTimers=burstTimers.filter(x=>x!==t);fn()},ms);burstTimers.push(t)}
+function wave(count=8){waveId++;const id=waveId;let delay=250;for(let i=0;i<count;i++){delay+=i===0?0:180+Math.random()*700;schedule(()=>{if(id===waveId&&live)suggestion()},delay)}}
+function startLive(){if(live)return;live=true;started=Date.now();$("liveBtn").textContent="End live";$("liveBtn").className="danger";$("liveText").textContent="LIVE";$("liveBadge").classList.add("active");$("clock").textContent="00:00";message(pick(people),"WE'RE LIVE!! 🎉");schedule(()=>{if(live&&!paused)message(pick(people),"Hey Coby! Ready for the name challenge?")},900)}
+function stopLive(){live=false;waveId++;burstTimers.forEach(clearTimeout);burstTimers=[];$("liveBtn").textContent="Go live";$("liveBtn").className="primary";$("liveText").textContent="STANDBY";$("liveBadge").classList.remove("active");$("clock").textContent="00:00";stopVoice();stopCamera();setStatus("Practice ended. Camera and voice recognition are off.");announce("Practice stream ended.")}
+$("liveBtn").onclick=()=>live?stopLive():startLive();
+setInterval(()=>$("clock").textContent=clockLabel(),500);
+function ambientLoop(){setTimeout(()=>{if(live&&!paused&&Date.now()-lastResultAt>2200){let pool=latestResult?["what's next?","still thinking about that "+(latestResult.rarity||"color").toLowerCase(),"another name pls","we need a cosmic","anyone else voting for blue?","chat help him pick","i just joined what did i miss","wait what were the odds","this is fun","can we try a short name"]:["hey chat","just joined what are we doing","lets find a cosmic","who else loves keyboard sounds","chat give him a name","purple always wins","hi coby","first name when?","what keyboard is that?","typing asmr is so good","W stream"];message(fan(),pick(pool.concat(ambient.slice(0,2))))}ambientLoop()},1100+Math.random()*4200)}
+ambientLoop();
+$("pauseBtn").onclick=()=>{paused=!paused;$("pauseBtn").textContent=paused?"Resume chat":"Pause chat";showToast(paused?"Automatic chat paused":"Automatic chat resumed")};
+function isNameRequest(t){return /\b(names?|naming|suggestions?|suggest|choose|pick|type|typing|put|enter|input|next one|what should|give me|chat.*next|ideas?)\b/i.test(t)}
+function promptChat(t){if(!t.trim())return;startLive();announce(t);
+ const tier=Object.keys(TIERS).sort((a,b)=>b.length-a.length).find(x=>new RegExp("\\b"+x+"\\b","i").test(t));
+ const namedColor=t.match(/\b(pink|red|orange|yellow|gold|green|mint|teal|cyan|blue|purple|violet|lavender|magenta|white|black|gray|grey)\b/i);
+ if((tier||namedColor)&&/\b(got|get|pulled|it's|its|is|landed|rolled|color|colour|rarity)\b/i.test(t)&&!/\b(what|should|next|choose|suggest)\b/i.test(t)){
+  if(latestResult&&Date.now()-lastResultAt<12000&&(!tier||latestResult.rarity===tier)){schedule(()=>message(fan(),pick(["yes chat saw that!","look at that color 👀","the combination is so good","yep that's the one!"])),420)}
+  else{manualReaction(tier,namedColor?.[0].toLowerCase());}
+ }else if(isNameRequest(t)){wave(8+Math.floor(Math.random()*4))}else if(/\b(hi|hello|hey|welcome)\b/i.test(t)){for(let i=0;i<4;i++)schedule(()=>message(fan(),pick(["hiii coby","yo!!","hey chat","hello!!","W stream"])),300+i*480)}
+ else if(/\b(like|favorite|favourite|rate|which)\b/i.test(t)){for(let i=0;i<4;i++)schedule(()=>message(fan(),pick(["i love the purple ones","blue for me","the cosmic tier is my fave","honestly 10/10","mint green is so clean","i like the rare ones"])),350+i*520)}
+ else{for(let i=0;i<3;i++)schedule(()=>message(fan(),pick(reactions)),300+i*700)}}
+$("askForm").onsubmit=e=>{e.preventDefault();let t=$("askInput").value.trim();if(!t)return;$("askInput").value="";promptChat(t)};
+$("nameWave").onclick=()=>promptChat("Chat, what name should we put in next?");
+$("randomName").onclick=()=>{startLive();announce("One random name, please!");schedule(suggestion,250)};
+function setStatus(t){$("deviceStatus").textContent=t}
+function stopCamera(){cameraTicket++;if(videoStream)videoStream.getTracks().forEach(t=>t.stop());videoStream=null;$("camera").srcObject=null;$("preview").classList.remove("has-video");$("camBtn").textContent="◉ Camera on";$("camBtn").classList.remove("on")}
+$("camBtn").onclick=async()=>{if(videoStream){stopCamera();setStatus("Camera off. Nothing was broadcast.");return}if(cameraPending)return;if(!navigator.mediaDevices?.getUserMedia){setStatus("Camera requires a supported browser on HTTPS, such as GitHub Pages.");return}cameraPending=true;const ticket=++cameraTicket;$("camBtn").disabled=true;try{const acquired=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}},audio:false});if(ticket!==cameraTicket){acquired.getTracks().forEach(t=>t.stop());return}videoStream=acquired;$("camera").srcObject=videoStream;$("preview").classList.add("has-video");$("camBtn").textContent="◉ Camera off";$("camBtn").classList.add("on");setStatus("Camera preview is local to your device. No real viewers can see it.");}catch(e){setStatus("Camera unavailable. Check browser camera permissions and open this on HTTPS.")}finally{cameraPending=false;$("camBtn").disabled=false}};
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+function stopVoice(){voiceWanted=false;clearTimeout(voiceTimer);if(recognition){const r=recognition;recognition=null;try{r.abort()}catch(_){}}$("micBtn").textContent="🎙 Voice off";$("micBtn").classList.remove("on")}
+function launchRecognition(){if(!voiceWanted)return;const r=new Speech();recognition=r;r.lang="en-US";r.continuous=true;r.interimResults=true;
+ r.onstart=()=>{if(recognition!==r)return;$("micBtn").textContent="🎙 Listening…";$("micBtn").classList.add("on");setStatus("Voice recognition is listening. Your browser may process speech using its recognition service.");$("transcript").textContent="Listening… ask chat for names!"};
+ r.onresult=e=>{if(recognition!==r)return;for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript.trim();$("transcript").textContent=(e.results[i].isFinal?"You said: ":"Hearing: ")+t;if(e.results[i].isFinal&&t){const now=Date.now();if(t.toLowerCase()===lastVoice&&now-lastVoiceTime<4000)continue;lastVoice=t.toLowerCase();lastVoiceTime=now;promptChat(t)}}};
+ r.onerror=e=>{if(recognition!==r)return;if(["not-allowed","service-not-allowed","audio-capture","network"].includes(e.error)){stopVoice();setStatus("Voice recognition unavailable ("+e.error+"). Use the Ask for names button or type in the box.")}};
+ r.onend=()=>{if(voiceWanted&&recognition===r){voiceTimer=setTimeout(launchRecognition,600)}};
+ try{r.start()}catch(e){stopVoice();setStatus("Could not start voice recognition. Try the name button or typed prompt.")}}
+ $("micBtn").onclick=()=>{if(voiceWanted){stopVoice();setStatus("Voice recognition off.");return}if(!Speech){setStatus("This browser doesn't support speech recognition. You can still type questions or ask for names with one tap.");return}voiceWanted=true;$("micBtn").textContent="🎙 Starting…";launchRecognition()};
+
+const TIERS={
+ "Common":{color:"#b7c1cb",odds:"50%",burst:4,lines:["common gang lol","not rare but that color is nice","okay keep going","common happens","still a W name"]},
+ "Uncommon":{color:"#8eebad",odds:"25%",burst:5,lines:["ay uncommon","that's better than common!","okay okay","not bad actually","we are warming up"]},
+ "Rare":{color:"#84bbff",odds:"14%",burst:7,lines:["OO rare!","rare pull w","nice one!!","chat we're getting somewhere","that's a good pull","yooo rare"]},
+ "Epic":{color:"#c9a0ff",odds:"7%",burst:9,lines:["EPIC?!","YOOOO","nah epic is actually good","W W W","chat we got an epic","lets gooo 🔥"]},
+ "Legendary":{color:"#ffce75",odds:"3%",burst:12,lines:["LEGENDARY OMG","NO WAYYY","W PULL","CHAT CLIP THAT","LEGENDARY LETS GO","how did we get that","THIS IS A W","3%!!!"]},
+ "Mythic":{color:"#ff8ac4",odds:"0.9%",burst:15,lines:["MYTHIC?!?!?!","BRO WHAT","NO WAY NO WAY","W W W W","CHAT IS GOING CRAZY","LESS THAN 1%!!","THAT'S INSANE","CLIP IT!!","WE DID IT 🔥"]},
+ "COB Cosmic":{color:"#80ffed",odds:"0.1%",burst:19,lines:["COB COSMIC?!?!?!","ONE IN A THOUSAND?!","WHATTTTT","WE GOT IT!!!","CHAT WAKE UP","WWWWWW","NO WAY THAT JUST HAPPENED","COB COSMIC CLUB","THIS IS THE ONE","🔥🔥🔥🔥","1 IN 1000 W"]}
+};
+let latestResult=null,lastResultAt=0,seenResults=new Set(),bridge=null,reactionSerial=0;
+const CHANNEL="cob-live-results-v1",QUEUE="cob-live-results-queue-v1";
+function colorFamily(hex){
+ if(!/^#[0-9a-f]{6}$/i.test(hex))return "";
+ const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+ const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+ if(d<.08)return max>.84?"white":max<.23?"dark gray":"gray";
+ let h=max===r?((g-b)/d+6)%6:max===g?(b-r)/d+2:(r-g)/d+4;h*=60;
+ return h<15||h>=345?"red":h<45?"orange":h<72?"yellow":h<150?"green":h<175?"mint green":h<200?"cyan":h<255?"blue":h<285?"violet":h<320?"purple":"pink";
+}
+function setResultCard(e){
+ const tier=TIERS[e.rarity];$("bridgeStatus").textContent=e.manual?"Reported by you":"Result received";$("bridgeStatus").className="bridge-status connected";
+ $("resultName").textContent=e.name||"Reported result";$("resultName").style.color=e.hex||"var(--ink)";
+ $("resultDetail").textContent=[e.color,e.hex,e.odds?e.odds+" game tier":""].filter(Boolean).join(" · ")||"You reported this result.";
+ $("resultTier").textContent=e.rarity||"Color";$("resultTier").style.color=tier?.color||"var(--cyan)";
+ $("resultSwatch").style.background=e.hex||"#343951";$("resultSwatch").textContent=e.hex?"":"✦";
+ const box=$("resultBox");box.style.setProperty("--result-color",tier?.color||e.hex||"#80ddeb");box.classList.remove("result-hype");void box.offsetWidth;box.classList.add("result-hype");
+}
+function reactResult(e){
+ const tier=TIERS[e.rarity],name=e.name||"that name",color=e.color||"",burst=tier?.burst||4,serial=++reactionSerial;
+ lastResultAt=Date.now();$("chatSpeed").textContent=burst>=12?"🔥 Chat going wild":burst>=7?"Chat speeding up":"Chat active";$("chatSpeed").classList.toggle("hot",burst>=12);
+ const details=[e.name,e.rarity,e.odds?e.odds+" game tier":null,e.hex,color].filter(Boolean).join(" · ");
+ message("COB · Result",details||"New result!",null,true,tier?.color||e.hex||"#80ddeb");
+ const colorLines=color?[color+" is actually so nice","wait that "+color+" is clean",name+" in "+color+" is a W","that shade of "+color+" tho 👀","the "+color+" looks good with that rarity",color+" gang!!", "i love that color"]:["nice color","that one looks clean"];
+ const specific=tier?[name+" got "+e.rarity.toLowerCase()+"!!",e.odds+" odds for "+e.rarity.toLowerCase(),name+" is a "+e.rarity.toLowerCase()+" pull","chat did you see "+name+"?"]:["nice pull!"];
+ let lines=[...(tier?.lines||["oh nice!", "wait what color is that?"]),...colorLines,...specific];
+ let delay=0,before="";
+ for(let i=0;i<burst;i++){
+  delay+=i===0?250:burst>=12?160+Math.random()*420:430+Math.random()*710;
+  let choices=lines.filter(x=>x!==before);let line=i===0?pick(tier?.lines||colorLines):i===1&&color?pick(colorLines):pick(choices);before=line;
+  schedule(()=>{if(live&&!paused)message(fan(),line)},delay);
+ }
+ schedule(()=>{if(serial===reactionSerial){$("chatSpeed").textContent="Chat active";$("chatSpeed").classList.remove("hot")}},delay+1700)
+}
+function handleKeyResult(e){
+ if(!e||e.kind!=="cob-key-result"||typeof e.id!=="string"||!Number.isFinite(e.at)||e.at<started||e.at>Date.now()+60000||!live||seenResults.has(e.id)||!Object.hasOwn(TIERS,e.rarity)||typeof e.name!=="string"||!/^#[0-9a-f]{6}$/i.test(e.hex))return;
+ seenResults.add(e.id);if(seenResults.size>500)seenResults.delete(seenResults.values().next().value);
+ const result={name:e.name.slice(0,48),rarity:e.rarity,odds:TIERS[e.rarity].odds,hex:e.hex.toUpperCase(),color:colorFamily(e.hex)};
+ latestResult=result;setResultCard(result);reactResult(result);
+}
+function readKeyQueue(){if(!live)return;try{let events=JSON.parse(localStorage.getItem(QUEUE)||"[]");if(Array.isArray(events))events.slice(-40).forEach(handleKeyResult)}catch(_){}}
+try{bridge=new BroadcastChannel(CHANNEL);bridge.onmessage=e=>handleKeyResult(e.data)}catch(_){}
+window.addEventListener("storage",e=>{if(e.key===QUEUE)readKeyQueue()});
+window.addEventListener("message",e=>{if(e.origin===location.origin&&e.source===$("keyboardMount").querySelector("iframe")?.contentWindow)handleKeyResult(e.data)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)readKeyQueue()});
+window.addEventListener("focus",readKeyQueue);setInterval(readKeyQueue,1800);
+function manualReaction(rarity,color){if(!rarity&&!color)return;const result={manual:true,name:"",rarity:rarity||"",odds:TIERS[rarity]?.odds||"",hex:"",color:color||""};latestResult=result;setResultCard(result);reactResult(result)}
+$("openKeyboard").onclick=()=>{const mount=$("keyboardMount");if(mount.querySelector("iframe")){mount.replaceChildren();$("miniChat").classList.remove("visible");$("openKeyboard").textContent="Open COB-KEYS here";return;}startLive();const iframe=document.createElement("iframe");iframe.title="COB-KEYS keyboard simulator";iframe.src="./COB-KEYS.html";iframe.className="keyboard-frame";mount.append(iframe);$("miniChat").classList.add("visible");$("openKeyboard").textContent="Close keyboard panel"};
+ window.addEventListener("pagehide",()=>{stopCamera();stopVoice()});
+ message("LunarKeys","Hey Coby!! Ready whenever you are 🔥");
+ message("NeonCobra","Can't wait to see some rare names");
+ message("COBfan27","I have some name ideas!");
+ message("CloudyKeys","Let's gooo!");
+</script>
+</body>
+</html>
